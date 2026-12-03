@@ -7,15 +7,16 @@
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#3d2921;font-family:system-ui,sans-serif;line-height:1.6}main{max-width:640px;margin:auto;padding:32px 20px}.card{background:#fff;border:1px solid #eeddd0;border-radius:20px;padding:24px;box-shadow:0 8px 28px #5430180c}.tag{color:#9a4f2c;font-weight:700}h1,h2{line-height:1.3}p{color:#664e43}.hint{background:#fff3e3;border-radius:12px;padding:14px}button{display:block;width:100%;text-align:left;font:inherit;color:#3d2921;background:white;border:2px solid #e5c9b7;border-radius:12px;padding:14px;margin:10px 0;cursor:pointer}button:hover,button:focus-visible{border-color:#a64d28}button:disabled{cursor:default}#feedback{min-height:1.5em} .next{background:#994a2a;color:white;border-color:#994a2a;text-align:center;font-weight:700} [hidden]{display:none!important}
 </style>
 </head>
-<body><main><p class="tag">甜點學習 · 第一次練習</p><section class="card"><h1>認識餅乾的食材</h1><p>先讀一個小重點，再選答案。每次只要一兩分鐘。</p><div id="practice"><p class="hint" id="hint"></p><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" class="next" hidden>下一題</button></div></section></main>
+<body><main><p class="tag">甜點學習 · 第一次練習</p><section class="card"><h1>認識餅乾的食材</h1><p>先讀一個小重點，再選答案。每次只要一兩分鐘。</p><p id="progress" aria-live="polite">本次已答 0 題，答對 0 題</p><div id="practice"><p class="hint" id="hint"></p><h2 id="question"></h2><div id="choices"></div><p id="feedback" role="status" aria-live="polite"></p><button id="next" class="next" hidden>下一題</button></div></section></main>
 <script>
 const questions=[
  {hint:'小重點：奶油中的脂肪能讓餅乾口感較酥鬆，也帶來香氣。',question:'奶油在餅乾裡主要有什麼作用？',choices:['帶來香氣，讓口感較酥鬆','讓餅乾變成鹹味','完全取代烘烤'],answer:0,explain:'奶油的脂肪能讓口感較酥鬆，並帶來香氣。'},
  {hint:'小重點：麵粉遇水並經攪拌會形成麵筋；過度攪拌可能讓餅乾較硬。',question:'加入麵粉後，麵糰過度攪拌可能怎樣？',choices:['口感可能變硬','一定變得更酥','不會影響口感'],answer:0,explain:'過度攪拌可能形成較多麵筋，讓餅乾口感偏硬。'},
  {hint:'小重點：糖除了增加甜味，也會影響餅乾的上色與口感。',question:'糖除了增加甜味，還可能影響什麼？',choices:['上色與口感','烤箱的大小','麵粉的顏色名稱'],answer:0,explain:'糖也會影響上色與口感；實際結果還取決於配方和烘烤方式。'}
 ];
-let index=0;
+let index=0, answered=0, correct=0;
+const progress=document.getElementById('progress');
 const hint=document.getElementById('hint'),question=document.getElementById('question'),choices=document.getElementById('choices'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
-function showQuestion(){const item=questions[index];hint.textContent=item.hint;question.textContent=item.question;feedback.textContent='';next.hidden=true;choices.replaceChildren();item.choices.forEach((choice,i)=>{const button=document.createElement('button');button.textContent=choice;button.addEventListener('click',()=>{feedback.textContent=(i===item.answer?'答對了！':'再記一次：')+item.explain;choices.querySelectorAll('button').forEach(b=>b.disabled=true);next.hidden=false;});choices.append(button);});}
+function showQuestion(){const item=questions[index];hint.textContent=item.hint;question.textContent=item.question;feedback.textContent='';next.hidden=true;choices.replaceChildren();item.choices.forEach((choice,i)=>{const button=document.createElement('button');button.textContent=choice;button.addEventListener('click',()=>{answered++;if(i===item.answer)correct++;progress.textContent=`本次已答 ${answered} 題，答對 ${correct} 題`;feedback.textContent=(i===item.answer?'答對了！':'再記一次：')+item.explain;choices.querySelectorAll('button').forEach(b=>b.disabled=true);next.hidden=false;});choices.append(button);});}
 next.addEventListener('click',()=>{index=(index+1)%questions.length;showQuestion();});showQuestion();
 </script></body></html>
