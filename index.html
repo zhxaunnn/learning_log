@@ -14,9 +14,9 @@ const questions=[
  {hint:'小重點：麵粉遇水並經攪拌會形成麵筋；過度攪拌可能讓餅乾較硬。',question:'加入麵粉後，麵糰過度攪拌可能怎樣？',choices:['口感可能變硬','一定變得更酥','不會影響口感'],answer:0,explain:'過度攪拌可能形成較多麵筋，讓餅乾口感偏硬。'},
  {hint:'小重點：糖除了增加甜味，也會影響餅乾的上色與口感。',question:'糖除了增加甜味，還可能影響什麼？',choices:['上色與口感','烤箱的大小','麵粉的顏色名稱'],answer:0,explain:'糖也會影響上色與口感；實際結果還取決於配方和烘烤方式。'}
 ];
-let index=0, answered=0, correct=0;
+let index=0, answered=0, correct=0, finished=false;
 const progress=document.getElementById('progress');
 const hint=document.getElementById('hint'),question=document.getElementById('question'),choices=document.getElementById('choices'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
 function showQuestion(){const item=questions[index];hint.textContent=item.hint;question.textContent=item.question;feedback.textContent='';next.hidden=true;choices.replaceChildren();item.choices.forEach((choice,i)=>{const button=document.createElement('button');button.textContent=choice;button.addEventListener('click',()=>{answered++;if(i===item.answer)correct++;progress.textContent=`本次已答 ${answered} 題，答對 ${correct} 題`;feedback.textContent=(i===item.answer?'答對了！':'再記一次：')+item.explain;choices.querySelectorAll('button').forEach(b=>b.disabled=true);next.hidden=false;});choices.append(button);});}
-next.addEventListener('click',()=>{index=(index+1)%questions.length;showQuestion();});showQuestion();
+next.addEventListener('click',()=>{if(finished){finished=false;index=0;answered=0;correct=0;progress.textContent='本次已答 0 題，答對 0 題';next.textContent='下一題';showQuestion();}else if(index===questions.length-1){finished=true;hint.textContent='這一輪完成了！';question.textContent=`你答對 ${correct} 題，共 ${questions.length} 題。`;choices.replaceChildren();feedback.textContent='可以再練習一次，複習食材的作用。';next.textContent='再練一次';}else{index++;showQuestion();}});showQuestion();
 </script></body></html>
